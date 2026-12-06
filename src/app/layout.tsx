@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "What Is Brasssmilee? Guide to Brighter, Healthier Teeth",
   description:
-    "Brasssmilee (brasssmilee.com) is your friendly guide to brighter, healthier teeth — safe whitening tips, daily care habits and simple smile tools for home use.",
+    "Brasssmilee.com explains teeth whitening in plain language — safe methods, stain causes, daily care habits and free smile tools. Everything free, no sign-up.",
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
