@@ -70,6 +70,14 @@ export default async function BlogPost({
   const post = await getWpPostBySlug(slug);
   if (!post) notFound();
 
+  // Reading time: ~200 words per minute, minimum 1 minute.
+  const readingMinutes = Math.max(
+    1,
+    Math.round(
+      plainText(post.content).split(/\s+/).filter(Boolean).length / 200,
+    ),
+  );
+
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -91,6 +99,15 @@ export default async function BlogPost({
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <JsonLd data={articleJsonLd} />
+
+      <p className="mb-4">
+        <Link
+          href="/blog/"
+          className="text-sm font-medium text-teal-700 hover:underline"
+        >
+          ← Back to all guides
+        </Link>
+      </p>
 
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
@@ -119,6 +136,7 @@ export default async function BlogPost({
         ))}
         <span>{formatDate(post.date)}</span>
         {post.authorName ? <span>· By {post.authorName}</span> : null}
+        <span>· {readingMinutes} min read</span>
       </div>
 
       {/* Hero featured image */}

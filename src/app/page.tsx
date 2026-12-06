@@ -186,7 +186,7 @@ export default async function Home() {
           </p>
           <Image
             src="/images/teeth-whitening-strips-at-home.webp"
-            alt="Woman applying teeth whitening strips at home in front of a mirror"
+            alt="Brasssmilee guide — woman applying teeth whitening strips at home in front of a mirror"
             width={800}
             height={533}
             loading="lazy"
@@ -312,7 +312,7 @@ export default async function Home() {
           </div>
           <Image
             src="/images/professional-teeth-whitening-dentist.webp"
-            alt="Dentist performing professional teeth whitening in a modern clinic"
+            alt="Brasssmilee guide — dentist performing professional teeth whitening in a modern clinic"
             width={800}
             height={533}
             loading="lazy"
@@ -368,7 +368,7 @@ export default async function Home() {
           </p>
           <Image
             src="/images/proper-brushing-technique-two-minutes.webp"
-            alt="Person brushing teeth properly with a soft toothbrush and fluoride toothpaste"
+            alt="Brasssmilee guide — person brushing teeth properly with a soft toothbrush and fluoride toothpaste"
             width={800}
             height={533}
             loading="lazy"
@@ -415,7 +415,7 @@ export default async function Home() {
           </p>
           <Image
             src="/images/foods-that-stain-teeth-coffee-wine.webp"
-            alt="Coffee, red wine and dark berries — foods and drinks that stain teeth"
+            alt="Brasssmilee — coffee, red wine and dark berries, foods and drinks that stain teeth"
             width={800}
             height={533}
             loading="lazy"
@@ -429,7 +429,7 @@ export default async function Home() {
           </p>
           <Image
             src="/images/foods-good-for-teeth-apples-carrots.webp"
-            alt="Apples, carrots, celery, cheese and yoghurt — foods that are good for teeth"
+            alt="Brasssmilee — apples, carrots, celery, cheese and yoghurt, foods that are good for teeth"
             width={800}
             height={533}
             loading="lazy"
@@ -450,7 +450,7 @@ export default async function Home() {
           </p>
           <Image
             src="/images/tooth-shade-guide-dental.webp"
-            alt="Dental tooth shade guide showing common tooth shades"
+            alt="Brasssmilee tooth shade guide showing common tooth shades"
             width={800}
             height={533}
             loading="lazy"
@@ -559,13 +559,108 @@ export default async function Home() {
           </section>
         )}
 
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold text-slate-900">
+            The Brasssmilee smile gallery
+          </h2>
+          <p className="mt-3 leading-relaxed text-slate-700">
+            A few scenes from everyday smile care on brasssmilee.com — from
+            whitening kits to the morning brush.
+          </p>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <Image
+                src="/images/brasssmilee-teeth-whitening-kit-flat-lay.webp"
+                alt="Brasssmilee — teeth whitening kit with gel syringes and trays on a light surface"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="aspect-[3/2] w-full object-cover"
+              />
+              <figcaption className="p-4 text-sm leading-relaxed text-slate-700">
+                A typical at-home whitening kit. Read more whitening guides on
+                the{" "}
+                <Link
+                  href="/blog/"
+                  className="font-medium text-teal-700 underline hover:text-teal-800"
+                >
+                  Brasssmilee blog
+                </Link>
+                .
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <Image
+                src="/images/brasssmilee-dental-checkup-healthy-smile.webp"
+                alt="Brasssmilee — dentist checking a smiling patient's teeth at a routine dental checkup"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="aspect-[3/2] w-full object-cover"
+              />
+              <figcaption className="p-4 text-sm leading-relaxed text-slate-700">
+                A routine dental checkup. If anything hurts or looks unusual,
+                ask your dentist — or{" "}
+                <Link
+                  href="/contact-us/"
+                  className="font-medium text-teal-700 underline hover:text-teal-800"
+                >
+                  contact us
+                </Link>{" "}
+                with a question.
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <Image
+                src="/images/brasssmilee-woman-white-smile-toothbrush.webp"
+                alt="Brasssmilee — happy woman with a bright white smile holding a toothbrush"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="aspect-[3/2] w-full object-cover"
+              />
+              <figcaption className="p-4 text-sm leading-relaxed text-slate-700">
+                A bright, healthy smile starts with daily habits. Try the{" "}
+                <Link
+                  href="/smile-tools/"
+                  className="font-medium text-teal-700 underline hover:text-teal-800"
+                >
+                  free smile tools
+                </Link>
+                .
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <Image
+                src="/images/brasssmilee-family-brushing-teeth-morning.webp"
+                alt="Brasssmilee — parent and child brushing teeth together in the morning"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="aspect-[3/2] w-full object-cover"
+              />
+              <figcaption className="p-4 text-sm leading-relaxed text-slate-700">
+                Brushing together every morning. Learn more about this site on
+                the{" "}
+                <Link
+                  href="/about-us/"
+                  className="font-medium text-teal-700 underline hover:text-teal-800"
+                >
+                  Brasssmilee about page
+                </Link>
+                .
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section className="mt-12 rounded-2xl bg-teal-50 p-6">
           <h2 className="text-xl font-bold text-slate-900">
             Start with the free smile tools
           </h2>
           <Image
             src="/images/brushing-timer-smile-tools.webp"
-            alt="Smartphone with a brushing timer beside a toothbrush on a bathroom counter"
+            alt="Brasssmilee smile tools — smartphone with a brushing timer beside a toothbrush"
             width={800}
             height={533}
             loading="lazy"
@@ -595,6 +690,63 @@ export default async function Home() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold text-slate-900">
+            Trusted sources and further reading
+          </h2>
+          <p className="mt-3 leading-relaxed text-slate-700">
+            Brasssmilee is an independent guide — brasssmilee.com is not a
+            dental clinic. For the official word on whitening, see these
+            outside sources (they open in a new tab):
+          </p>
+          <ul className="mt-4 list-disc space-y-2 pl-6 text-slate-700">
+            <li>
+              <a
+                href="https://www.nhs.uk/conditions/teeth-whitening/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-teal-700 underline hover:text-teal-800"
+              >
+                NHS — Teeth whitening
+              </a>{" "}
+              — the UK National Health Service on what whitening does and its
+              risks.
+            </li>
+            <li>
+              <a
+                href="https://www.ada.org/resources/ada-library/oral-health-topics/whitening"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-teal-700 underline hover:text-teal-800"
+              >
+                American Dental Association — Whitening
+              </a>{" "}
+              — the ADA&apos;s own whitening guidance.
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/colgate/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-teal-700 underline hover:text-teal-800"
+              >
+                Colgate on Instagram
+              </a>{" "}
+              — daily oral-care tips and smile inspiration from Colgate.
+            </li>
+          </ul>
+          <p className="mt-4 leading-relaxed text-slate-700">
+            Want to know more about this site? Read{" "}
+            <Link
+              href="/about-us/"
+              className="font-medium text-teal-700 underline hover:text-teal-800"
+            >
+              about Brasssmilee
+            </Link>
+            .
+          </p>
         </section>
 
         <p className="mt-10 text-sm text-slate-500">
