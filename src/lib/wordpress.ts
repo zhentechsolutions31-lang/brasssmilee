@@ -95,9 +95,24 @@ async function wpFetch(path: string): Promise<unknown> {
   // Static export: content is fetched once at build time. `force-cache`
   // keeps the page static; ISR (`revalidate`) is not supported by
   // `output: 'export'`. Rebuild to pick up new posts.
-  const res = await fetch(`${WP_API_URL}${path}`, { cache: "force-cache" });
-  if (!res.ok) throw new Error(`WordPress API ${res.status} for ${path}`);
-  return res.json();
+  // The CMS sits behind Hostinger's CDN, which sometimes answers with an
+  // error or an empty list even though the posts exist — retry instead of
+  // trusting the first answer, so a build never silently drops posts.
+  let lastErr: unknown = null;
+  for (let i = 1; i <= 4; i++) {
+    try {
+      // Cache-buster: the CDN sometimes serves a stale, short post list
+      // (10 instead of 11) from cache. A unique query forces a fresh read.
+      const sep = path.includes("?") ? "&" : "?";
+      const res = await fetch(`${WP_API_URL}${path}${sep}_=${Date.now()}`, { cache: "force-cache" });
+      if (!res.ok) throw new Error(`WordPress API ${res.status} for ${path}`);
+      return await res.json();
+    } catch (err) {
+      lastErr = err;
+      if (i < 4) await new Promise((r) => setTimeout(r, 2000));
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
 }
 
 /** Published posts, newest first, default sample post filtered out. */

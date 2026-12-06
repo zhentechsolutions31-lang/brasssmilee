@@ -45,20 +45,42 @@ function esc(s) {
     .replace(/'/g, "&apos;");
 }
 
+async function fetchJsonWithRetry(url, attempts = 5) {
+  // The CMS sits behind Hostinger's CDN, which sometimes answers a build
+  // fetch with an error or an empty list even though the posts exist
+  // (seen: 10, then 0, then 11 posts for the same query within minutes).
+  // Retry instead of trusting the first answer; a cache-buster keeps the
+  // CDN from serving a stale empty response.
+  const busted = `${url}${url.includes("?") ? "&" : "?"}_=${Date.now()}`;
+  let lastErr = null;
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      const res = await fetch(busted, { signal: AbortSignal.timeout(20000) });
+      if (!res.ok) throw new Error(`WordPress API ${res.status}`);
+      const data = await res.json();
+      if (Array.isArray(data) && data.length === 0 && i < attempts) {
+        console.warn(`sitemaps: empty page ${i}/${attempts}, retrying…`);
+        await new Promise((r) => setTimeout(r, 3000));
+        continue;
+      }
+      return { data, res };
+    } catch (err) {
+      lastErr = err;
+      console.warn(`sitemaps: fetch attempt ${i}/${attempts} failed (${err.message}), retrying…`);
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
+}
+
 async function fetchAllPosts() {
   const posts = [];
   let page = 1;
   try {
     for (;;) {
-      const res = await fetch(
+      const { data, res } = await fetchJsonWithRetry(
         `${WP_API_URL}/posts?per_page=100&page=${page}&orderby=date&order=desc&status=publish`,
-        { signal: AbortSignal.timeout(20000) },
       );
-      if (!res.ok) {
-        console.warn(`sitemaps: WordPress API ${res.status}, using 0 posts`);
-        return posts;
-      }
-      const data = await res.json();
       if (!Array.isArray(data) || data.length === 0) break;
       posts.push(...data);
       const totalPages = Number(res.headers.get("X-WP-TotalPages") ?? "1");
@@ -66,7 +88,7 @@ async function fetchAllPosts() {
       page += 1;
     }
   } catch (err) {
-    console.warn(`sitemaps: WordPress unreachable (${err.message}), using 0 posts`);
+    console.warn(`sitemaps: WordPress unreachable (${err.message}), using ${posts.length} posts`);
   }
   return posts.filter((p) => p.slug !== HELLO_WORLD_SLUG);
 }
